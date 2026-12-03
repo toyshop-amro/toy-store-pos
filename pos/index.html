@@ -111,6 +111,8 @@ nav button.act{color:#ffe600}
 .seg.s4 button{font-size:12px;padding:10px 2px}
 .seg button{background:#e4e6eb;color:#333}
 .seg button.sel{background:#1a73e8;color:#fff}
+#repTab>.seg{grid-template-columns:repeat(4,1fr)}
+#repTab>.seg button{font-size:12px;padding:10px 2px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .cd{background:#f8f9fa;border:1px solid #dadce0;border-radius:10px;padding:10px;text-align:center;font-size:12px;color:#5f6368}
 .cd b{display:block;font-size:17px;color:#137333;margin-top:4px}
@@ -292,6 +294,7 @@ nav button.act{color:#ffe600}
       <button id="vOv" class="sel">🏠 نظرة عامة</button>
       <button id="vSales">📈 المبيعات</button>
       <button id="vInv">📦 المخزن</button>
+      <button id="vItems">🧸 الأصناف</button>
     </div>
 
     <div id="repOv">
@@ -374,6 +377,34 @@ nav button.act{color:#ffe600}
         <h2>كل الأصناف</h2>
         <input id="invSearch" placeholder="🔍 ابحث عن صنف...">
         <div id="invList"></div>
+      </div>
+    </div>
+
+    <div id="repItems" style="display:none">
+      <div class="box">
+        <h1>🧸 تقرير الأصناف</h1>
+        <div class="seg">
+          <button id="iDay">اليوم</button>
+          <button id="iWeek">آخر 7 أيام</button>
+          <button id="iMonth" class="sel">الشهر</button>
+          <button id="iYear">السنة</button>
+          <button id="iAll">كل الفترة</button>
+        </div>
+        <label>الموظف</label>
+        <select id="iEmp"><option value="">كل الموظفين</option></select>
+        <label>الترتيب</label>
+        <select id="iSort">
+          <option value="qty">الأكثر مبيعًا (بالكمية)</option>
+          <option value="val">الأعلى قيمة مبيعات</option>
+          <option value="profit">الأعلى ربحًا</option>
+          <option value="low">الأقل مبيعًا</option>
+          <option value="zero">الأصناف اللي ما اتباعتش</option>
+        </select>
+        <input id="iSearch" placeholder="🔍 ابحث عن صنف..." style="margin-top:10px">
+        <div id="itSum" class="cards" style="margin-top:12px"></div>
+        <button id="itCsv" class="green full">⬇️ تصدير التقرير (Excel)</button>
+        <p class="note">اضغط على أي صنف عشان تشوف تقريره بالتفصيل (فواتيره وكمياته وأرباحه).</p>
+        <div id="itList"></div>
       </div>
     </div>
   </div>
@@ -535,9 +566,19 @@ nav button.act{color:#ffe600}
     <button class="gray full">إغلاق</button>
   </div>
 </div>
+
+<!-- تقرير صنف بالتفصيل -->
+<div id="itModal" class="modal" style="z-index:70">
+  <div class="box">
+    <h2 id="itTitle" style="margin-top:0"></h2>
+    <div id="itBody"></div>
+    <button id="itClose" class="gray full">إغلاق</button>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script type="module" src="app.js?v=22" onerror="window.__fail&&window.__fail('تعذر تحميل ملف app.js (ناقص أو فيه خطأ أو النت قاطع)')"></script>
+<script type="module" src="ext.js?v=23"></script>
 </body>
 </html>
 <!-- END -->
